@@ -1,0 +1,7 @@
+seed,mode,budget_minutes,elapsed_seconds,attempts,unique_architectures,completed_four_epochs,pruned_attempts,training_epochs,hardware_rejected_attempts,winner_k,winner_c,winner_validation_accuracy,missing_profile_training_attempts
+1,baseline,10,372.496512,19,12,19,0,76,15,10,3,0.948,1
+1,pruning,10,282.570455,19,12,5,14,48,15,10,3,0.948,1
+2,baseline,10,531.001914,27,12,27,0,108,23,10,3,0.946,1
+2,pruning,10,431.563302,27,12,10,17,74,23,10,3,0.946,1
+3,baseline,10,359.164989,18,15,18,0,72,12,10,3,0.939,1
+3,pruning,10,300.131488,18,15,9,9,54,12,10,3,0.939,1

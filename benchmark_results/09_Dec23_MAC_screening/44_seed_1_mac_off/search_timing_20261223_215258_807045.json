@@ -1,0 +1,15 @@
+{
+  "mac_prefilter": false,
+  "pruning_mode": "fixed",
+  "pruning_margin": 0.03,
+  "search_seconds": 572.658623,
+  "phase_seconds": {
+    "building": 1.7145126000832533,
+    "conversion": 47.13252159998228,
+    "profiling": 121.00327170004311,
+    "training": 402.8021285999712
+  },
+  "trained_attempts": 34,
+  "unique_trained_architectures": 17,
+  "mac_rejections_k_c_estimated_macs": []
+}

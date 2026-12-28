@@ -1,5 +1,50 @@
 # TinyTNAS: GPU-Free, Time-Bound, Hardware-Aware Neural Architecture Search for TinyML Time Series Classification
 
+## Adaptive candidate evaluation on MIT-BIH
+
+This research extension of [TinyTNAS](https://github.com/BidyutSaha/TinyTNAS)
+compares fixed and growth-aware stopping with a four-epoch baseline.
+The paper uses a ten-minute search budget and seeds 0 through 3.
+Final retraining is disabled. Scores are peak validation accuracies on
+the last 15% of the training split. The test set is unused during search.
+
+Use Python 3.10 in an activated virtual environment with the packages in
+`requirements.txt` and the MLTK CLI on PATH. Follow the dataset instructions
+below and run from this repository's root. Execute searches sequentially.
+
+~~~powershell
+python search.py
+python search.py --prune-early --prune-margin 0.03
+python search.py --prune-growth --prune-margin 0.02
+python search.py --prune-early --prune-margin 0.03 --mac-prefilter
+python compare_candidates.py --seeds 0 1 2 3
+~~~
+
+Fixed stopping compares the first two epochs' mean validation accuracy to
+the best previous two-epoch mean minus the margin. Growth-aware stopping
+allows one extra epoch if accuracy improved by at least three percentage
+points. It then compares the mean of epochs 2 and 3 to the original cutoff.
+The optional MAC screen skips estimates above 63,000 MACs before profiling.
+The separate comparison script ranks a small preset candidate set at 4 and 20 epochs.
+
+### Reproducing the search configurations
+
+Run these PowerShell commands in an activated environment. Each batch
+starts a fresh CPU process per search. Timings and outcomes can vary.
+
+~~~powershell
+.\run_aggressive.ps1 -CheckOnly     # Check CLI imports and help
+.\run_aggressive.ps1 -ReferenceRuns # 12 searches, baseline and both 5-point rules
+.\run_aggressive.ps1                # 16 searches, both 2- and 3-point rules
+.\run_aggressive.ps1 -CompareMac    # 8 searches, fixed 3 points with screening off/on
+~~~
+
+Searches write timestamped validation CSVs and timing JSONs in the project
+root. The launcher also writes local console logs. The [trial index](benchmark_results/trial_index.csv)
+lists the 28 primary searches, 8 MAC comparisons and 12 earlier trials.
+Log paths refer to local files that can contain machine-specific details.
+The following sections describe the original project and its examples.
+
 ## 📄 Overview
 
 
@@ -49,10 +94,12 @@ For more detailed information, you can read our full paper:
 1. Clone the repo:
    ```bash
    git clone https://github.com/BidyutSaha/TinyTNAS.git
+   ```
 
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt
+   ```
 
 
 

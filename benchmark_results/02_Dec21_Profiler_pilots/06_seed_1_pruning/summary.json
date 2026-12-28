@@ -1,0 +1,30 @@
+{
+  "mode": "pruning",
+  "seed": 1,
+  "budget_minutes": 10,
+  "elapsed_seconds": 282.570455,
+  "winner": [
+    10,
+    3
+  ],
+  "winner_validation_accuracy": 0.948,
+  "winner_hardware": {
+    "ram": 9000.0,
+    "flash": 18900.0,
+    "macs": 56500.0
+  },
+  "attempts": 19,
+  "unique_architectures": 12,
+  "completed_four_epochs": 5,
+  "pruned_attempts": 14,
+  "training_epochs": 48,
+  "hardware_rejected_attempts": 15,
+  "trained_with_unavailable_profile": [
+    {
+      "attempt": 1,
+      "k": 4,
+      "c": 3
+    }
+  ],
+  "history_file": "candidate_validation_20261221_224323_236604.csv"
+}

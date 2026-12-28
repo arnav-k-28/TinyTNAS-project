@@ -1,3 +1,7 @@
 all_datasets/*
 /*.tflite
-
+__pycache__/
+*.pyc
+*.log
+/candidate_validation_*.csv
+/search_timing_*.json
